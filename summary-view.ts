@@ -16,7 +16,7 @@ import {
 	NumberValue,
 	parseYaml,
 	QueryController,
-	RenderContext,
+	type RenderContext,
 	setIcon,
 	Setting,
 	StringValue,
@@ -497,7 +497,6 @@ export class SummaryBasesView extends BasesView {
 
 	private readonly queryController: QueryController;
 	private readonly rootEl: HTMLElement;
-	private readonly renderContext = new RenderContext();
 	private sizeOverride: Record<string, number> = {};
 	private customSummaryNames = new Set<string>();
 	private pendingSummary: { apply: () => void; timer: number } | null = null;
@@ -958,7 +957,7 @@ export class SummaryBasesView extends BasesView {
 					content.setText('(Empty)');
 					content.setAttribute('title', '(Empty)');
 				} else if (value && !(value instanceof NullValue)) {
-					renderValue(content, value, this.renderContext);
+					renderValue(content, value, this.app.renderContext);
 					const text = value.toString();
 					if (text) {
 						content.setAttribute('title', text);
@@ -1026,7 +1025,7 @@ export class SummaryBasesView extends BasesView {
 			if (column.summaryKey) {
 				content.createDiv({ cls: 'summary-function-name', text: column.summaryKey });
 				const value = this.getSummaryValue([...allEntries], column.propertyId as BasesPropertyId, column.summaryKey);
-				renderValue(content.createDiv('summary-function-value'), value, this.renderContext);
+				renderValue(content.createDiv('summary-function-value'), value, this.app.renderContext);
 			} else {
 				content.createSpan({ cls: 'placeholder summary-base-view-add-summary', text: 'Add summary' });
 			}
